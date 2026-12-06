@@ -1,0 +1,27 @@
+# 이 저장소는 GitHub Pages로 그대로 공개되는 정적 사이트다.
+# 사이트에 필요 없는 파일과 공개되면 안 되는 파일이 올라가지 않게 막는다.
+
+# macOS 폴더 메타데이터
+.DS_Store
+._*
+
+# 편집기·IDE 설정
+.vscode/
+.idea/
+*.swp
+*~
+
+# 비밀 정보 — 키·토큰은 저장소에 두지 않는다
+.env
+.env.*
+*.pem
+*.key
+
+# 로컬 미리보기·빌드 도구가 만드는 파일
+node_modules/
+_site/
+.jekyll-cache/
+*.log
+
+# 공개 전 작업 메모·원본 캡처는 저장소 밖(iCloud 등)에 둔다
+draft/
