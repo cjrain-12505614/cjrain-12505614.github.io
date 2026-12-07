@@ -182,6 +182,18 @@ body{overflow-x:clip}
 #numbers .n-bar-fill{height:100%;background:#55555d;transform:scaleX(var(--fill,1));transform-origin:left}
 #numbers .n-bar.claude .n-bar-fill{background:var(--n-purple)}
 #numbers .n-bar.claude .n-bar-head{color:#d99bfa}
+#numbers .n-bar.ai .n-bar-fill{background:#8a8a92}
+#numbers .n-lab .n-trials{display:none}
+#numbers .n-chart-title{font-size:13px;color:#a4a4aa;margin:0 0 6px}
+#numbers .n-rank{list-style:none;margin:0;padding:0;counter-reset:r}
+#numbers .n-rank li{counter-increment:r;display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid #ffffff14;color:#8a8a92;font-size:17px}
+#numbers .n-rank li::before{content:counter(r);font-size:13px;width:18px;color:#6e6e73}
+#numbers .n-rank li b{font-weight:600}
+#numbers .n-rank li span{margin-left:auto;font-size:13px}
+#numbers .n-rank li.top{color:#f5f5f7;font-size:22px}
+#numbers .n-rank li.top b{color:#d99bfa}
+#numbers .n-rank li.top span{color:#d99bfa}
+#numbers .n-lab .n-bar{margin:12px 0}#numbers .n-lab .n-bar-track{height:14px}#numbers .n-lab .n-bar-head{margin-bottom:6px}
 #numbers .n-scale{display:flex;justify-content:space-between;font-size:11px;color:#7d7d83;border-top:1px solid #ffffff20;padding-top:9px}
 #numbers .n-lab .n-number{font-size:clamp(70px,9vw,130px);letter-spacing:-.07em}
 #numbers .n-trials{display:flex;gap:4px;margin-top:25px}
@@ -323,7 +335,7 @@ body{overflow-x:clip}
     <ul class="intro-facts">
       <li><b>하는 일</b><span>제품 PM · IT 실무 25년차 · 협업 솔루션 5개 모듈 담당</span></li>
       <li><b>공부</b><span>인공지능학과 졸업반 · 2027-02 졸업 예정</span></li>
-      <li><b>AI 작업</b><span>사내 AI 업무 도구 126판 · 가족 편지 서비스 · AI 4종 비교 실험</span></li>
+      <li><b>AI 작업</b><span>사내 AI 업무 도구 126판 · 가족 편지 서비스 · AI 성능 테스트</span></li>
     </ul>
   </div>
 </section>
@@ -367,20 +379,22 @@ body{overflow-x:clip}
   </div><div class="n-bottom"><span>가까운 사람에게 필요한 도구</span><span>우리 가족 우체통</span></div></div></section>
 
   <section class="n-scene n-lab" aria-labelledby="n-lab-title"><div class="n-stage"><div class="n-inner">
-    <p class="n-eyebrow">AI 연구소 · 같은 채점기로 비교</p>
+    <p class="n-eyebrow">AI 연구소 · AI 성능 테스트</p>
     <h2 class="n-headline" id="n-lab-title">개선됐다는 말 대신,<br>같은 기준으로 다시 시험.</h2>
-    <p class="n-sub">AI 4종을 비교하고, Claude의 정확도 변화를 확인했습니다.</p>
+    <p class="n-sub">여러 AI에 같은 과제를 맡기는 정확도 테스트를 꾸준히 하고 있습니다. 여러 번 테스트한 평균에서 Claude가 가장 높았고, 그래서 지금은 Claude를 주력으로 씁니다.</p>
     <div class="n-layout">
-      <figure aria-label="정확도 AP(평균 정밀도) 기준값 0.3139와 Claude 0.3309. 그래프 축 0부터 0.35">
-        <div class="n-models" aria-label="비교 대상"><span class="n-model">Claude</span><span class="n-model">Codex</span><span class="n-model">Antigravity</span><span class="n-model">Muse</span></div>
-        <div class="n-bar"><div class="n-bar-head"><span>기준값</span><b>0.3139</b></div><div class="n-bar-track"><div class="n-bar-fill" style="width:89.6857%"></div></div></div>
-        <div class="n-bar claude"><div class="n-bar-head"><span>Claude</span><b>0.3309</b></div><div class="n-bar-track"><div class="n-bar-fill" style="width:94.5429%"></div></div></div>
-        <div class="n-scale" aria-hidden="true"><span>0</span><span>0.35</span></div>
-        <figcaption class="n-note">AP(평균 정밀도) · 높을수록 정확<br>점수가 제공된 기준값과 Claude만 표시했습니다.</figcaption>
+      <figure aria-label="정확도 테스트 평균, 5점 만점: Claude 4.72, Codex 4.43, Antigravity 4.19, Muse 3.45">
+        <p class="n-chart-title">정확도 테스트 평균 · 5점 만점</p>
+        <div class="n-bar claude"><div class="n-bar-head"><span>Claude</span><b>4.72</b></div><div class="n-bar-track"><div class="n-bar-fill" style="width:94.4%"></div></div></div>
+        <div class="n-bar ai"><div class="n-bar-head"><span>Codex</span><b>4.43</b></div><div class="n-bar-track"><div class="n-bar-fill" style="width:88.6%"></div></div></div>
+        <div class="n-bar ai"><div class="n-bar-head"><span>Antigravity</span><b>4.19</b></div><div class="n-bar-track"><div class="n-bar-fill" style="width:83.8%"></div></div></div>
+        <div class="n-bar ai"><div class="n-bar-head"><span>Muse</span><b>3.45</b></div><div class="n-bar-track"><div class="n-bar-fill" style="width:69.0%"></div></div></div>
+        <div class="n-scale" aria-hidden="true"><span>0</span><span>5점</span></div>
+        <figcaption class="n-note">여러 PC에서 같은 과제로 반복한 테스트의 평균</figcaption>
       </figure>
-      <div><div class="n-result"><p class="n-number">0.3309</p><p class="n-rtitle">Claude의 정확도 <small>기준값 0.3139</small></p></div><div class="n-trials" aria-hidden="true"></div><p class="n-tlabel">15번 나눠 시험해, 15번 모두 개선</p></div>
+      <div><div class="n-result"><p class="n-number">4.72</p><p class="n-rtitle">Claude 평균 · 4종 중 1위 <small>5점 만점 · 지금의 주력 AI</small></p></div><div class="n-trials" aria-hidden="true"></div><p class="n-tlabel">여러 AI · 같은 과제 · 같은 채점 기준</p></div>
     </div>
-    <div class="n-caption"><span>결과뿐 아니라, 비교한 기준도 함께 남깁니다.</span><a class="n-next" href="lab.html">AI 연구소 자세히 →</a></div>
+    <div class="n-caption"><span>지금 주력 AI는 Claude입니다.</span><a class="n-next" href="lab.html">AI 연구소 자세히 →</a></div>
   </div><div class="n-bottom"><span>업무 · 일상 · 연구</span></div></div></section>
 </section>
 
@@ -490,7 +504,7 @@ body{overflow-x:clip}
         if (el.classList.contains('n-trial')) q = clamp((p - 0.48) * all.length * 2.4 - i);
         el.style.setProperty('--fill', q);
       });
-      scene.querySelectorAll('.n-bar-fill').forEach((el, i) => el.style.setProperty('--fill', clamp((p - 0.08 - i * 0.19) / 0.47)));
+      scene.querySelectorAll('.n-bar-fill').forEach((el, i) => el.style.setProperty('--fill', clamp((p - 0.08 - i * 0.08) / 0.4)));
     });
   }
   const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
