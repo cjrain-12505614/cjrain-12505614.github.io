@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="군에 간 아들과 가족이 편지를 주고받는 앱 「우리 가족 우체통」을 Claude와 함께 만든 기록입니다.">
+<title>일상 속 AI · 차민수</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* life.html 전용 */
+  .life-split{grid-template-columns:minmax(220px,300px) 1fr;gap:clamp(40px,7vw,96px)}
+  .life-split .split-media{background:none;border-radius:0;overflow:visible}
+  .life-split .split-media img{border-radius:32px;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+  .life-split .split-media figcaption{font-size:14px;color:var(--sub);text-align:center;margin-top:12px}
+  .life-split .step .title{margin-bottom:12px}
+  .life-split .step p{margin:0 0 8px;color:var(--sub)}
+  .life-split .step ul{margin:6px 0 0;padding-left:1.2em;color:var(--sub)}
+  .life-split .step li{margin:4px 0}
+  .life-split .step.now .eyebrow{color:var(--sub)}
+  @media (max-width:860px){
+    .life-split{grid-template-columns:minmax(0,1fr);gap:32px}
+    .life-split .split-media{max-width:200px;margin:0 auto}
+  }
+  .phones-wrap{display:flex;justify-content:center}
+  @media (max-width:1100px){.phones-wrap{display:block}}
+  .phones figcaption b{display:block;color:var(--ink);font-size:15px}
+  .phones figcaption{max-width:clamp(180px,22vw,240px);margin-left:auto;margin-right:auto}
+  .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:40px}
+  .roles .turn{margin:0}
+  .roles ul{margin:0;padding-left:1.2em}
+  .roles li{margin:8px 0}
+  .dark .roles li{color:var(--dark-ink)}
+  .dark .roles .turn h3{color:#fff}
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 0;padding:0;list-style:none}
+  .flow li{background:var(--dark-2);border-radius:99px;padding:8px 16px;font-size:15px}
+  .flow li.arrow{background:none;padding:0;color:var(--dark-sub)}
+  .card h3{margin-top:0}
+  .card .why{margin-top:12px;font-size:15px}
+  .status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:32px}
+  .status-grid .card h3{font-size:19px}
+  .status-grid ul{margin:8px 0 0;padding-left:1.2em;color:var(--sub);font-size:16px}
+  .status-grid li{margin:4px 0}
+  td:first-child{white-space:nowrap;font-weight:700}
+  @media (max-width:640px){td:first-child{white-space:normal}}
+</style>
+</head>
+<body class="life">
+<a class="skip" href="#main">본문 바로가기</a>
+<nav class="site-nav" aria-label="주요 메뉴"><div class="wrap"><a class="brand" href="index.html">차민수</a><div class="links"><a href="index.html#intro">소개</a><a href="work.html">업무 속 AI</a><a href="life.html" aria-current="page">일상 속 AI</a><a href="lab.html">AI 연구소</a></div></div></nav>
+
+<main id="main">
+
+<!-- 1. 머리 -->
+<header class="page-hero">
+  <img src="assets/img/life.webp" alt="햇빛이 드는 창가에 놓인 찻잔" width="1920" height="1280">
+  <div class="wrap">
+    <p class="eyebrow">일상 속 AI · 우리 가족 우체통</p>
+    <h1 class="display">군에 간 아들과 가족이<br>편지를 주고받는 앱</h1>
+    <p class="lede">대학 AWS 과목의 개인 과제로 시작했습니다. 배포한 날부터 가족 3명이 실제로 편지를 주고받았고, 지금은 웹에서 안드로이드 앱으로 옮기고 있습니다.</p>
+  </div>
+</header>
+
+<!-- 2. 숫자 -->
+<section class="chapter tight" aria-labelledby="nums-h">
+  <div class="wrap">
+    <h2 id="nums-h" class="headline reveal">기획은 10월에, 구현은 4일 동안</h2>
+    <p class="lede reveal">10-18에 기획안을 쓰고, 11-23 첫 커밋부터 11-26 마지막 커밋까지 4일 동안 웹 서비스와 앱 뼈대를 만들었습니다. 코드는 Claude와 함께 썼습니다.</p>
+    <div class="stats">
+      <div class="stat"><b>4일</b><span>첫 커밋 11-23 ~ 마지막 커밋 11-26</span></div>
+      <div class="stat"><b>23/23</b><span>단위 테스트 23개 전부 통과(<code>pytest</code>)</span></div>
+      <div class="stat"><b>16개</b><span>커밋 전부 Claude 공동 작성(merge 커밋 6개 제외)</span></div>
+      <div class="stat"><b>3명</b><span>배포 당일부터 실제로 쓴 가족</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 화면 -->
+<section class="chapter tint" aria-labelledby="screens-h">
+  <div class="wrap">
+    <p class="eyebrow">화면</p>
+    <h2 id="screens-h" class="headline reveal">편지를 쓰고, 봉투를 열고,<br>읽었는지 확인합니다</h2>
+    <p class="lede reveal">11-23에 배포한 웹 화면입니다. 로컬 서버에 예시 데이터를 넣고 찍었고, 실제 가족 편지는 들어 있지 않습니다.</p>
+  </div>
+  <div class="wrap phones-wrap">
+    <div class="phones" role="list">
+      <figure role="listitem"><img src="assets/mailbox/home.webp" alt="우체통 홈 화면. 새 편지 수와 다가오는 가족 일정이 보인다" width="390" height="844" loading="lazy"><figcaption><b>홈</b>새 편지 수와 다가오는 가족 일정</figcaption></figure>
+      <figure role="listitem"><img src="assets/mailbox/write.webp" alt="편지 쓰기 화면. 받는 사람, 편지지, 봉투, 글씨체를 고른다" width="390" height="844" loading="lazy"><figcaption><b>편지 쓰기</b>편지지 · 봉투 · 글씨체 각 3종</figcaption></figure>
+      <figure role="listitem"><img src="assets/mailbox/letter.webp" alt="편지 읽기 화면. 봉투를 연 뒤 편지가 펼쳐진다" width="390" height="844" loading="lazy"><figcaption><b>편지 읽기</b>봉투를 여는 연출 뒤 편지가 펼쳐짐</figcaption></figure>
+      <figure role="listitem"><img src="assets/mailbox/sent.webp" alt="보낸 편지 화면. 받는 사람별로 읽었는지와 처음 연 시각이 보인다" width="390" height="844" loading="lazy"><figcaption><b>보낸 편지</b>받는 사람이 읽었는지, 언제 처음 열었는지</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 화면 고정 + 글 흐름 : 만든 순서 -->
+<section class="chapter" aria-labelledby="story-h">
+  <div class="wrap">
+    <p class="eyebrow">만든 순서</p>
+    <h2 id="story-h" class="headline reveal">기획안에서 앱 전환까지</h2>
+    <p class="lede reveal">대화하기 어려운 상황에서도 편지로 마음을 전하고, 아들이 시간이 날 때 가족 편지를 읽을 수 있게 하는 것이 목표였습니다.</p>
+    <div class="split life-split">
+      <figure class="split-media">
+        <img src="assets/mailbox/letter.webp" alt="편지 읽기 화면" width="390" height="844" loading="lazy">
+        <figcaption>편지 읽기 화면(웹)</figcaption>
+      </figure>
+      <div class="split-text">
+        <div class="step">
+          <p class="eyebrow">10-18 · 기획</p>
+          <h3 class="title">기획안 3판과 화면 시안</h3>
+          <p>처음 이름은 「가족 편지함」이었고, 초대 코드로 가족이 들어오는 방식이었습니다. 움직임 · 달력 · 편지를 담은 화면 시안(PoC)을 먼저 만들어 봤습니다.</p>
+        </div>
+        <div class="step">
+          <p class="eyebrow">11-01 · 계획서</p>
+          <h3 class="title">「우체통」으로 범위를 좁힘</h3>
+          <p>과목에 계획서를 냈습니다. 가족 초대는 관리자가 계정을 만들어 주는 방식으로 바꿨고, 스스로 가입하는 기능은 두지 않았습니다. AWS 구성은 S3 · API Gateway · Lambda · DynamoDB · Cognito · CloudWatch로 잡았습니다.</p>
+        </div>
+        <div class="step">
+          <p class="eyebrow">11-23 · 배포와 실사용</p>
+          <h3 class="title">하루에 만들고 배포, 그날 가족이 쓰기 시작</h3>
+          <p>설계 문서 · 인프라 템플릿 · API · 화면 · 로컬 개발 서버를 같은 날 만들고 개인 AWS 계정에 배포했습니다. 그날 가족 3명이 실제로 편지를 주고받았습니다.</p>
+          <p>써 보고 바로 고친 것은 3가지입니다.</p>
+          <ul>
+            <li>받을 가족이 아직 없으면 받는 사람 칸이 비어 고장처럼 보였다 → 「아직 초대된 가족이 없어요」 안내와 보내기 막기</li>
+            <li>초대 스크립트가 임시 비밀번호를 화면에 출력해 작업 기록에 남았다 → 해당 비밀번호는 바로 무효로 만들고, 클립보드로 넘기게 수정</li>
+            <li>비밀번호를 다시 발급하는 스크립트 추가</li>
+          </ul>
+        </div>
+        <div class="step">
+          <p class="eyebrow">11-24 · 운영 기능</p>
+          <h3 class="title">계속 쓸 수 있게 다듬음</h3>
+          <ul>
+            <li>쓰던 편지 임시저장</li>
+            <li>휴대폰 홈 화면에 추가(PWA)</li>
+            <li>DynamoDB 시점 복구 — 데이터를 잘못 지워도 되돌릴 수 있게</li>
+            <li>GitHub Actions로 테스트 자동 실행(CI)</li>
+          </ul>
+        </div>
+        <div class="step">
+          <p class="eyebrow">11-25 · 앱 전환 결정</p>
+          <h3 class="title">웹에서 안드로이드 앱으로</h3>
+          <p>웹으로는 새 편지 알림(푸시)에 제약이 있어 안드로이드 앱으로 옮기기로 정했습니다. 비슷한 서비스(Slowly · Cozi · FamilyWall · Storyworth · 더캠프)를 살펴보고 두 기능을 더했습니다.</p>
+          <ul>
+            <li>우표 9종과 우표 모음</li>
+            <li>받는 사람이 읽기 전이면 보낸 편지를 회수 — 테스트가 23개로 늘어남</li>
+            <li>앱 뼈대(Expo)와 로그인, 이슈 템플릿</li>
+          </ul>
+        </div>
+        <div class="step">
+          <p class="eyebrow">11-26 · 앱 화면</p>
+          <h3 class="title">홈 · 봉투 열기 · 보낸 편지 · 회수 · 우표 모음</h3>
+          <p>앱에 홈, 봉투를 여는 연출이 있는 편지 읽기, 보낸 편지, 회수, 우표 모음 화면을 만들었습니다. 이 작업은 아직 내 컴퓨터의 브랜치에만 있고 저장소에 올리지 않았습니다.</p>
+        </div>
+        <div class="step now">
+          <p class="eyebrow">남은 일</p>
+          <h3 class="title">편지 쓰기 · 사진 · 예약 · 알림</h3>
+          <p>앱의 편지 쓰기와 달력 화면은 자리만 만들어 두었습니다. 사진 첨부, 예약 발송, 푸시 알림, Play 내부 테스트가 남아 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. AI와 함께 만든 방식 -->
+<section class="chapter dark" aria-labelledby="ai-h">
+  <div class="wrap">
+    <p class="eyebrow">AI와 함께 만든 방식</p>
+    <h2 id="ai-h" class="headline reveal">결정은 사람이, 구현과 테스트는 AI가</h2>
+    <p class="lede reveal">merge를 뺀 커밋 16개 모두에 Claude가 공동 작성자로 들어 있고, PR 6개는 Claude Code로 작성했습니다. 방향을 바꾸는 결정은 직접 했습니다.</p>
+    <div class="roles">
+      <div class="turn reveal">
+        <p class="when">사람이 정한 것</p>
+        <h3>무엇을, 어디에, 언제 바꿀지</h3>
+        <ul>
+          <li>누가 쓰는지와 범위 — 초대받은 가족만, 스스로 가입은 없음</li>
+          <li>개인 AWS 계정에 배포해 실제로 쓰기(11-23)</li>
+          <li>웹에서 안드로이드 앱으로 옮기기(11-25)</li>
+          <li>실제로 써 보면서 불편한 점 찾기</li>
+        </ul>
+      </div>
+      <div class="turn reveal">
+        <p class="when">AI가 맡은 것</p>
+        <h3>코드 · 테스트 · PR</h3>
+        <ul>
+          <li>API · 화면 · 인프라 템플릿 · 앱 코드 작성</li>
+          <li>단위 테스트 작성과 실행(23개)</li>
+          <li>PR 본문과 이슈 템플릿 작성</li>
+          <li>앱 폴더에 에이전트용 지침 파일(<code>AGENTS.md</code>)을 두고 그 지침대로 작업</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="title" style="margin-top:56px">작업 단위: 이슈 하나를 PR 하나로</h3>
+    <p class="muted">할 일을 이슈로 먼저 적고, 그 이슈를 해결하는 PR을 만들어 합쳤습니다. PR을 올리면 GitHub Actions가 테스트를 돌립니다.</p>
+    <ol class="flow" aria-label="작업 흐름">
+      <li>이슈 작성</li><li class="arrow" aria-hidden="true">→</li>
+      <li>브랜치에서 구현</li><li class="arrow" aria-hidden="true">→</li>
+      <li>PR</li><li class="arrow" aria-hidden="true">→</li>
+      <li>CI: <code>pytest</code> · <code>cfn-lint</code> · <code>tsc</code> · <code>expo-doctor</code></li><li class="arrow" aria-hidden="true">→</li>
+      <li>merge</li>
+    </ol>
+    <p class="muted small" style="margin-top:20px">12-07 기준 PR 6개 모두 merge · 이슈 6개 중 3개 닫힘, 3개 열림(앱 전환 일정 이슈 포함)</p>
+  </div>
+</section>
+
+<!-- 6. 기술 구성 -->
+<section class="chapter" aria-labelledby="tech-h">
+  <div class="wrap">
+    <p class="eyebrow">기술 구성</p>
+    <h2 id="tech-h" class="headline reveal">서버 없이 AWS 관리형 서비스로</h2>
+    <p class="lede reveal">인프라 전체를 AWS SAM 템플릿 파일 하나로 정의해, 명령 한 번으로 만들고 지울 수 있습니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">영역</th><th scope="col">구성</th></tr></thead>
+        <tbody>
+          <tr><td>화면</td><td>S3 비공개 버킷 + CloudFront(HTTPS만) · HTML/CSS/JS · 화면 6개</td></tr>
+          <tr><td>로그인</td><td>Cognito · 관리자가 만든 계정만 로그인</td></tr>
+          <tr><td>API</td><td>API Gateway(HTTP API, 토큰 검사) → Lambda(Python) 1개가 API 11개 처리</td></tr>
+          <tr><td>데이터</td><td>DynamoDB 테이블 1개 · 시점 복구 켜짐 · 스택을 지워도 데이터는 남김</td></tr>
+          <tr><td>감시</td><td>CloudWatch 경보 2개 · 비용 한도 알림</td></tr>
+          <tr><td>인프라</td><td>AWS SAM 템플릿 하나</td></tr>
+          <tr><td>CI</td><td>GitHub Actions</td></tr>
+          <tr><td>앱</td><td>Expo(React Native) · 안드로이드</td></tr>
+          <tr><td>로컬 개발</td><td>DynamoDB를 모의 객체로 바꿔 AWS 계정 없이 실행</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 설계에서 고민한 것 -->
+<section class="chapter tint" aria-labelledby="design-h">
+  <div class="wrap">
+    <p class="eyebrow">설계에서 고민한 것</p>
+    <h2 id="design-h" class="headline reveal">가족이 실제로 쓰는 상황을 기준으로</h2>
+    <div class="cards">
+      <div class="card">
+        <p class="tag">회수 · 열람</p>
+        <h3>회수와 열람이 동시에 들어오면</h3>
+        <p>보낸 사람이 편지를 회수하는 순간 받는 사람이 봉투를 열 수 있습니다. 두 요청을 DynamoDB 조건부 트랜잭션으로 처리해, 먼저 처리된 쪽만 반영되고 다른 쪽은 실패로 돌아가게 했습니다. 읽힌 편지가 회수되거나, 회수된 편지가 읽히는 일이 없습니다.</p>
+      </div>
+      <div class="card">
+        <p class="tag">로그인 유지</p>
+        <h3>네트워크 오류로는 로그아웃하지 않기</h3>
+        <p>아들이 있는 부대처럼 연결이 자주 끊기는 곳에서도 쓰는 앱입니다. 통신이 실패했다고 저장된 로그인을 지우면 연결이 돌아올 때마다 다시 로그인해야 합니다. 그래서 네트워크 오류일 때는 로그인 상태를 그대로 두게 했습니다.</p>
+      </div>
+      <div class="card">
+        <p class="tag">알림</p>
+        <h3>웹 푸시의 제약 → 앱으로</h3>
+        <p>아들은 시간이 날 때만 휴대폰을 봅니다. 새 편지가 왔다는 알림이 제때 가야 하는데, 웹으로는 푸시 알림에 제약이 있었습니다. 그래서 배포 이틀 뒤 안드로이드 앱으로 옮기기로 정했습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 지금 상태 -->
+<section class="chapter" aria-labelledby="now-h">
+  <div class="wrap">
+    <p class="eyebrow">지금 상태(12-07 기준)</p>
+    <h2 id="now-h" class="headline reveal">웹은 배포했고, 앱은 만드는 중</h2>
+    <p class="lede reveal">11-26 이후로는 커밋이 없습니다. 가족에게 배포한 것은 11-23의 웹 버전이고, 앱은 아직 배포하지 않았습니다.</p>
+    <div class="status-grid">
+      <div class="card">
+        <p class="tag">된 것</p>
+        <h3>웹 서비스와 앱 화면 일부</h3>
+        <ul>
+          <li>웹: 편지 쓰기 · 읽기 · 보낸 편지 · 가족 일정 · 임시저장</li>
+          <li>서버: 우표 · 읽기 전 회수, 테스트 23개 통과</li>
+          <li>앱: 로그인 · 홈 · 편지 읽기 · 보낸 편지 · 회수 · 우표 모음(저장소에 올리기 전)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="tag">아직 안 된 것</p>
+        <h3>앱에서 편지를 보내는 기능</h3>
+        <ul>
+          <li>앱의 편지 쓰기 · 달력 화면(자리만 있음)</li>
+          <li>사진 첨부 · 예약 발송</li>
+          <li>푸시 알림 — 앱으로 옮긴 이유인데 아직 구현하지 않음</li>
+          <li>Play 내부 테스트 배포</li>
+        </ul>
+      </div>
+    </div>
+    <p class="callout">가족만 쓰는 서비스라 서비스 주소와 소스 저장소는 공개하지 않습니다. 가족 이름 대신 「아들」 「가족」으로만 적었습니다.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot"><div class="wrap">차민수 · 제품 PM · <a href="https://github.com/cjrain-12505614">GitHub</a> · 사진 Pexels(사람 없는 무료 사진) · 2026</div></footer>
+</body>
+</html>
