@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="제품 PM 한 명이 혼자 쓰던 AI 도구를 9개월 동안 126판을 내며 사내 AI 업무 환경으로 키운 과정 — 협업 · 기술 · 통제.">
+<title>업무 속 AI · 차민수</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* work.html 전용 */
+  .page-hero .display{max-width:13em}
+  .stats.five{grid-template-columns:repeat(5,1fr)}
+  @media (max-width:960px){.stats.five{grid-template-columns:repeat(2,1fr)}}
+  .count-note{margin-top:28px;font-size:14px;color:var(--sub);max-width:52em}
+
+  /* 세 갈래 */
+  .axes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+  @media (max-width:960px){.axes{grid-template-columns:1fr}}
+  .axis{background:var(--card);border-radius:var(--r);padding:30px 28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06)}
+  .axis .tag{font-size:13px;font-weight:700;letter-spacing:.02em;margin:0}
+  .axis h3{font-size:24px;line-height:1.3;margin:8px 0 20px;letter-spacing:-.015em}
+  .axis ol{list-style:none;margin:0;padding:0}
+  .axis li{padding:16px 0;border-top:1px solid rgba(120,120,128,.18)}
+  .axis li b{display:block;font-size:17px;line-height:1.4;margin-bottom:4px}
+  .axis li span{display:block;font-size:15px;color:var(--sub)}
+  .axis li em{font-style:normal;font-weight:700;color:var(--ink)}
+
+  /* 꼬리표 */
+  .axis-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .axis-tags span{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid currentColor;line-height:1.5}
+  .t-collab{color:#0a84ff}.t-tech{color:#5e5ce6}.t-ctrl{color:#d70015}
+  .dark .t-collab{color:#64d2ff}.dark .t-tech{color:#a5a3ff}.dark .t-ctrl{color:#ff6961}
+
+  /* 연표 */
+  .timeline .ver{font-size:14px;color:var(--dark-sub);margin-left:6px;font-weight:400}
+  .timeline .flow{display:block;margin-top:6px}
+  .timeline .flow i{font-style:normal;color:var(--acc);padding:0 4px}
+  .timeline li{max-width:46em}
+
+  /* 전환점 */
+  .turns{max-width:880px}
+  .turn .result{font-weight:700}
+  .turn .big{display:inline-block;font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;color:var(--acc);line-height:1.1;margin:2px 0 6px}
+  .turn dd + dt{border-top:0}
+  .turn .axis-tags{margin:20px 0 0}
+
+  /* 실패·교훈 */
+  .lessons{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:40px}
+  @media (max-width:860px){.lessons{grid-template-columns:1fr}}
+  .lesson{background:var(--card);border-radius:18px;padding:24px 26px}
+  .lesson h3{font-size:19px;line-height:1.35;margin:0 0 8px;letter-spacing:-.01em}
+  .lesson p{margin:0;font-size:16px;color:var(--sub)}
+  .lesson p + p{margin-top:8px}
+  .lesson strong{color:var(--ink)}
+
+/* 맥락 설계 장 */
+.ctx-axes{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 8px;padding:0;list-style:none}
+.ctx-axes li{font-size:15px;font-weight:600;padding:8px 14px;border-radius:99px;background:#f5f5f7;color:#1d1d1f;border:1px solid #e5e5ea}
+.ctx-axes li.new{background:rgba(41,151,255,.08);border-color:rgba(41,151,255,.35);color:#0a66c2}
+.ctx-note{font-size:14px;color:var(--sub);margin:0 0 8px}
+.ctx-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin:40px 0 0;padding:0;list-style:none;counter-reset:cs}
+.ctx-steps li{background:var(--card);border-radius:var(--r);padding:28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);counter-increment:cs;display:flex;flex-direction:column}
+.ctx-steps li::before{content:counter(cs);font-size:14px;font-weight:800;color:var(--work);margin-bottom:6px}
+.ctx-steps h3{font-size:21px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+.ctx-steps p{margin:0 0 16px;color:var(--sub);font-size:16px}
+.ctx-steps .n{margin-top:auto;border-top:1px solid #e5e5ea;padding-top:14px;font-size:14px;color:var(--sub)}
+.ctx-steps .n b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;color:var(--work);font-weight:800;margin-bottom:4px}
+</style>
+</head>
+<body class="work">
+<a class="skip" href="#main">본문 바로가기</a>
+<nav class="site-nav" aria-label="주요 메뉴"><div class="wrap"><a class="brand" href="index.html">차민수</a><div class="links"><a href="index.html#intro">소개</a><a href="work.html" aria-current="page">업무 속 AI</a><a href="life.html">일상 속 AI</a><a href="lab.html">AI 연구소</a></div></div></nav>
+
+<main id="main">
+
+<!-- 1. 머리 -->
+<header class="page-hero">
+  <img src="assets/img/work.webp" alt="어두운 책상 위에 놓인 노트와 펜" width="1920" height="1280">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#64d2ff">업무 속 AI · Douzone-Forge</p>
+    <h1 class="display">혼자 쓰던 도구가 사내 AI 업무 환경이 되기까지</h1>
+    <p class="lede">제품 PM 한 명이 2026년 2월부터 9개월 동안 126판을 내며 키운 Claude Code 플러그인의 기록입니다. 무엇을 만들었는지보다, AI와 일을 어떻게 나누고 어떻게 통제했는지를 적었습니다.</p>
+  </div>
+</header>
+
+<!-- 2. 소개 -->
+<section class="chapter" aria-labelledby="intro-h">
+  <div class="wrap">
+    <p class="eyebrow">어떤 프로젝트인가</p>
+    <h2 class="headline" id="intro-h">「AI가 우리 제품을 모른다」에서 시작했습니다</h2>
+    <p class="lede">Douzone-Forge는 기업이 쓰는 협업 솔루션의 PM 한 명이 만든 AI 업무 환경입니다. 처음에는 법무관리 모듈 설계서를 AI가 읽을 수 있는 맥락 파일 61개로 쪼갠 개인 도구였습니다. 9개월 동안 126판을 거치며 Claude Code 플러그인과, 사내 여러 조직이 함께 쓰는 공용 지식 저장소로 자랐습니다.</p>
+    <p class="lede">핵심은 세 가지입니다. AI 여럿과 사람이 역할을 나눠 일하게 했고, 맥락을 메뉴 계층대로 쪼개 필요한 만큼만 주입하는 구조를 만들었고, 「AI에게 적어 준 규칙은 부탁일 뿐」이라는 전제에서 같은 규칙을 문서 · 룰 · 훅으로 세 번 막고 회귀 시험 135개로 지켰습니다. 실패도 기록했습니다 — 문서에는 있는데 실제로는 빠져 있던 안전장치, 공용 저장소를 되돌릴 뻔한 동기화 사고, AI가 「했다」고 보고했지만 하지 않은 일까지.</p>
+
+    <div class="stats five">
+      <div class="stat"><b>126</b><span>판 (2026-03 ~ 11)</span></div>
+      <div class="stat"><b>70</b><span>스킬 (작업 절차)</span></div>
+      <div class="stat"><b>26</b><span>훅 (자동으로 걸리는 검사)</span></div>
+      <div class="stat"><b>13</b><span>룰 (작업할 때 읽는 규칙)</span></div>
+      <div class="stat"><b>135</b><span>회귀 시험 PASS<br>FAIL 0</span></div>
+    </div>
+    <p class="count-note">숫자는 플러그인 저장소의 마지막 판(v1.35.0, 2026-11-27) 기준입니다. 이 밖에 커맨드 47개 · 업무 에이전트 16개가 있습니다. 판 수는 변경 기록의 판 제목을 중복 없이 센 값이고, 착수 직후의 v0.1 · v0.2는 변경 기록에 없어 세지 않았습니다. v1.0.0 정식판은 따로 내지 않았습니다(rc.23 다음이 v1.1.0).</p>
+  </div>
+</section>
+
+<!-- 3. 세 갈래 -->
+<section class="chapter tint" aria-labelledby="axes-h">
+  <div class="wrap">
+    <p class="eyebrow">AI와 함께 일한 방식 세 가지</p>
+    <h2 class="headline" id="axes-h">협업 · 기술 · 통제</h2>
+    <p class="lede">무엇을 했는지와 그때 잰 숫자만 적었습니다.</p>
+
+    <div class="axes">
+      <article class="axis reveal">
+        <p class="tag t-collab">협업</p>
+        <h3>사람은 정하고, AI 여럿이 나눠 맡습니다</h3>
+        <ol>
+          <li><b>기획하는 AI와 실행하는 AI를 나눴습니다</b><span>실행 AI는 사람이 승인하기 전까지 파일을 고치지 못합니다. 이 방식으로 지시서 <em>51</em> · 계획서 <em>47</em> · 완료보고서 <em>27</em>건이 쌓였습니다.</span></li>
+          <li><b>AI 다섯이 한 작업 주기를 나눠 맡습니다</b><span>감독 · 기획 · 실행 · 검증 · 보고. 검증이 FAIL을 주면 실행으로 되돌립니다. 그래도 놓친 위반 <em>1</em>건을 사후 검사가 잡아, 사후 검사를 규칙으로 만들었습니다.</span></li>
+          <li><b>결정은 채팅이 아니라 질문 페이지로 받습니다</b><span>고를 것이 2개 이상이면 카드형 화면을 띄우고 답을 받습니다. 한 기기에서만 <em>94</em>개를 만들었고, 채팅으로 여러 선택을 물으면 훅이 그 답변을 되돌립니다.</span></li>
+          <li><b>맥 4대의 AI가 공유 폴더로 지시와 회신을 주고받습니다</b><span>한 파일은 한 기기만 씁니다. 협업 공간 <em>26</em>개를 열었고, 한 회차에서 다른 기기 둘이 메인 기기의 오류 <em>4</em>건을 잡았습니다.</span></li>
+        </ol>
+      </article>
+
+      <article class="axis reveal">
+        <p class="tag t-tech">기술</p>
+        <h3>플러그인 하나에 절차 · 규칙 · 검사를 묶었습니다</h3>
+        <ol>
+          <li><b>AI를 학습시키지 않고, 찾아갈 수 있는 맥락을 설계했습니다</b><span>모듈 → 메뉴 → 기능 → 담당 → 프로젝트 계층으로 쪼개 필요한 만큼만 넣습니다. 첫 맥락 파일 <em>61</em>개가 4월에 <em>261</em>개(모듈 10개)가 됐습니다.</span></li>
+          <li><b>하네스 4계층 — 지침 · 룰 · 권한 · 훅</b><span>하네스는 AI를 둘러싼 제어 환경입니다. 훅 <em>26</em>개가 세션 시작부터 종료까지 <em>6</em>개 시점에 걸립니다.</span></li>
+          <li><b>배포는 명령 한 줄, 대신 관문은 셋</b><span>작업 중인 파일이 남아 있으면 중단, 원격과 대조, 빠진 파일 검출. <em>126</em>판을 냈고 하루 최다 <em>6</em>판을 낸 날도 있습니다.</span></li>
+          <li><b>사람이 하지 않아도 되는 동기화</b><span>대화가 한 번 끝날 때마다 공용 저장소로 자동 커밋 · 푸시합니다. 공용 저장소 커밋의 <em>91.8%</em>가 이 엔진이 만든 것이고, 엔진은 <em>141</em>줄에서 <em>1,126</em>줄로 자랐습니다.</span></li>
+        </ol>
+      </article>
+
+      <article class="axis reveal">
+        <p class="tag t-ctrl">통제</p>
+        <h3>규칙은 부탁, 강제는 장치로 했습니다</h3>
+        <ol>
+          <li><b>같은 규칙을 문서 · 룰 · 훅으로 세 번 막습니다</b><span>지침 문서는 AI가 읽고 「판단해서」 지킵니다. 그래서 강제는 장치로 옮기고 지침 파일은 <em>1,166</em>줄에서 <em>304</em>줄로 줄였습니다(−74%).</span></li>
+          <li><b>교훈을 「무엇이 실제로 강제하나」로 채점했습니다</b><span>교훈 <em>11</em>건 중 <em>4</em>건이 문서에만 있었습니다. 문서는 동료에게 배포되면 사라지므로 훅 4 · 룰 4를 더해 장치로 올렸습니다.</span></li>
+          <li><b>안전장치가 살아 있는지 회귀 시험으로 확인합니다</b><span>훅 회귀 시험 <em>6</em>개로 시작해 <em>135</em>개 PASS · FAIL <em>0</em>이 됐습니다.</span></li>
+          <li><b>AI가 쓴 설명서를 AI가 대조했습니다</b><span>설명서 속 사실 주장 <em>788</em>건 중 <em>728</em>건(92.4%)이 맞았고, 어긋난 32건은 원인 5갈래로 묶어 고쳤습니다.</span></li>
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 연표 -->
+
+<section class="chapter" aria-labelledby="ctx-h">
+  <div class="wrap">
+    <p class="eyebrow">기술 · 맥락 설계</p>
+    <h2 class="headline" id="ctx-h">AI가 읽을 맥락을 여러 갈래로 엮었습니다</h2>
+    <p class="lede">AI를 학습시키지 않았습니다. 대신 지금 하는 일에 필요한 맥락을 AI가 찾아가서 읽도록 구조를 만들고, 그 구조를 네 단계로 키웠습니다.</p>
+
+    <ul class="ctx-axes reveal" aria-label="맥락을 잇는 10개 축">
+      <li>모듈</li><li>프로젝트</li><li>사람 · 조직</li><li>시간</li><li>소스 코드</li>
+      <li class="new">이슈</li><li class="new">의사결정</li><li class="new">교훈</li><li class="new">고객사</li><li class="new">외부 조직</li>
+    </ul>
+    <p class="ctx-note">맥락 파일 하나를 잇는 10개 축 — 처음 5개에 04-23 다섯 개(파란색)를 더했습니다</p>
+
+    <ol class="ctx-steps">
+      <li class="reveal">
+        <h3>쪼갭니다 — 메뉴 계층대로</h3>
+        <p>모듈 전체를 한 번에 넣으면 AI가 한 번에 읽을 수 있는 양을 넘었습니다. 모듈 → 메뉴 → 기능 단위로 나눠, 지금 작업에 필요한 파일만 넣습니다.</p>
+        <div class="n"><b>61 → 261</b>맥락 파일 수 · 법무관리 1개 모듈(2~3월) → 10개 모듈(4월)</div>
+      </li>
+      <li class="reveal">
+        <h3>잇습니다 — 10개 축으로</h3>
+        <p>맥락 파일마다 어느 모듈 · 프로젝트 · 사람 · 시점 · 결정에 걸리는지 연결했습니다. 질문 유형 5가지마다 어디부터 찾아 읽을지 순서도 정했습니다.</p>
+        <div class="n"><b>90 → 250</b>지식 그래프 노드 수(04-07 → 04-14) · 16개 유형 · 12개 관계</div>
+      </li>
+      <li class="reveal">
+        <h3>함께 고칩니다 — 연쇄 갱신 규칙</h3>
+        <p>하나가 바뀌면 연결된 문서도 같이 고치도록 규칙을 스킬에 넣었습니다. 마지막에 더한 규칙은 「사고가 확인되면 그 분야 기준 문서에 점검 항목 한 줄을 더한다」입니다.</p>
+        <div class="n"><b>4 → 15</b>연쇄 갱신 규칙 수(03-29 → 07-31)</div>
+      </li>
+      <li class="reveal">
+        <h3>어디서든 읽습니다 — 연결과 공유</h3>
+        <p>개발 저장소에서 연 AI 세션도 같은 맥락을 읽도록 연결했습니다(08-10). 사람과 기기 사이의 공용 맥락은 대화가 끝날 때마다 자동으로 공유됩니다.</p>
+        <div class="n"><b>91.8%</b>공용 저장소 커밋 중 자동 공유 엔진이 만든 비율</div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="chapter dark" aria-labelledby="tl-h">
+  <div class="wrap">
+    <p class="eyebrow">9개월 · 8개 시기</p>
+    <h2 class="headline" id="tl-h">개인 도구에서 여러 조직이 쓰는 환경으로</h2>
+    <p class="lede">각 시기마다 부딪힌 문제와 그래서 바꾼 것입니다. 날짜는 2026년, 판 수는 변경 기록 기준입니다.</p>
+
+    <ol class="timeline">
+      <li>
+        <time>02-15 ~ 03-20</time><span class="ver">v0.1 ~ v0.2 · 기록 없음</span>
+        <h3>0. 착수 — 혼자 만들고 혼자 쓰던 시기</h3>
+        <p><span class="flow">AI가 모듈을 모른다 <i>→</i> 설계서를 맥락 파일로 쪼갬. 법무관리 모듈 시범 적용, 맥락 파일 61개 · 스킬 2개</span></p>
+      </li>
+      <li>
+        <time>03-21 ~ 03-29</time><span class="ver">v0.3.0 ~ v0.5.2 · 5판</span>
+        <h3>1. 모듈 맥락 도구</h3>
+        <p><span class="flow">맥락이 한 번에 다 안 들어간다 <i>→</i> 메뉴 계층대로 쪼개 필요한 만큼만. 시트 연동, 첫 훅 4개 · 룰 3개</span></p>
+      </li>
+      <li>
+        <time>04-14 ~ 04-19</time><span class="ver">v0.5.3 ~ v0.9.0 · 11판</span>
+        <h3>2. 실전 도구화 · 배포 자동화</h3>
+        <p><span class="flow">손으로 배포하니 느리다 <i>→</i> 명령 한 줄 배포. git 관리 시작, 사내 웹 문서 편집기 읽기 · 쓰기 스킬, 공개 마켓플레이스</span></p>
+      </li>
+      <li>
+        <time>04-20 ~ 04-28</time><span class="ver">v0.10.0 ~ v0.19.1 · 11판</span>
+        <h3>3. 하네스 복원 · 작업 공간 표준화</h3>
+        <p><span class="flow">훅이 약 4주 동안 빠져 있던 것을 발견 <i>→</i> 4계층 복원, 문서 · 룰 · 훅 3중 방어. 폴더 재편, 공용과 개인 영역의 경계</span></p>
+      </li>
+      <li>
+        <time>04-28 ~ 05-27</time><span class="ver">rc.1 ~ rc.23, v1.1.0 · 21판</span>
+        <h3>4. 누구나 쓰게 만드는 준비</h3>
+        <p><span class="flow">혼자 쓰던 것을 누구나 쓰게 <i>→</i> 개인 경로 · 실명을 일반화, 교훈을 훅 · 룰로 승격. 업무 에이전트 체계, 자동 동기화 엔진</span></p>
+      </li>
+      <li>
+        <time>05-27 ~ 07-02</time><span class="ver">v1.1.1 ~ v1.10.0 · 24판</span>
+        <h3>5. 사내 확산 · 직군 확장</h3>
+        <p><span class="flow">기획자 밖으로 <i>→</i> 개발자 · 디자이너용 기능. 사내 MCP 서버 배포, 대화마다 동기화, 지켜야 할 원칙을 입력마다 자동 주입</span></p>
+      </li>
+      <li>
+        <time>07-02 ~ 08-14</time><span class="ver">v1.11.0 ~ v1.26.0 · 33판</span>
+        <h3>6. 겉으로 드러나지 않던 실패 찾기</h3>
+        <p><span class="flow">연결돼 있는데 실제로는 안 걸리는 훅이 반복 <i>→</i> 훅 회귀 시험, 배포 관문 3개. 문서 발행을 브라우저 조작에서 API 직접 호출로</span></p>
+      </li>
+      <li>
+        <time>08-27 ~ 11-27</time><span class="ver">v1.27.0 ~ v1.35.0 · 21판</span>
+        <h3>7. 동기화 엔진 사고 대응</h3>
+        <p><span class="flow">자동 동기화가 멈추거나 작업을 되돌림 <i>→</i> 되돌림 가드, 고착 자동 복구, 동시 실행 잠금. 그 사이 질문 페이지와 배포 전 사실 검증</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. 전환점 -->
+<section class="chapter" aria-labelledby="turn-h">
+  <div class="wrap">
+    <p class="eyebrow">전환점 여섯</p>
+    <h2 class="headline" id="turn-h">문제 → 판단 → 바꾼 것 → 결과</h2>
+    <p class="lede">연표에서 방향이 바뀐 순간 여섯 개를 골랐습니다.</p>
+
+    <div class="turns">
+      <article class="turn reveal">
+        <p class="when">2026-04-20 · v0.10.0</p>
+        <h3>문서에는 있는데 실제로는 없던 안전장치</h3>
+        <dl>
+          <dt>당시 문제</dt><dd>설명서에는 훅 4개 · 룰이 「활성」으로 적혀 있었는데, 빌드 스크립트가 해당 폴더를 빠뜨려 배포본에는 훅이 0개였습니다. 그 상태로 약 4주(28일)가 지났습니다.</dd>
+          <dt>내린 판단</dt><dd>그대로 되살리지 않고 현행 훅 규약으로 다시 쓰고, 룰에는 적용 범위를 붙여 해당 파일을 다룰 때만 읽히게 한다.</dd>
+          <dt>바꾼 것</dt><dd>훅 4 · 룰 4 복원, 빌드에 두 폴더를 포함, 원인을 변경 기록에 거슬러 올라가 적음.</dd>
+          <dt>결과</dt><dd class="result">이후 「문서 + 룰 + 훅」 3중 방어가 이 플러그인의 기본 패턴이 됐습니다.</dd>
+        </dl>
+        <div class="axis-tags"><span class="t-ctrl">통제</span><span class="t-tech">기술</span></div>
+      </article>
+
+      <article class="turn reveal">
+        <p class="when">2026-04-22 · v0.12.2 → 07-29</p>
+        <h3>규칙을 문서 · 룰 · 훅 세 겹으로</h3>
+        <dl>
+          <dt>당시 문제</dt><dd>지켜야 할 표기 규칙이 개인 메모에만 있어, 새 대화마다 흐려지고 같은 실수가 반복해서 새어 나왔습니다.</dd>
+          <dt>내린 판단</dt><dd>지침 문서는 AI가 읽고 판단하는 「부탁」이다. 강제는 장치가 맡아야 한다.</dd>
+          <dt>바꾼 것</dt><dd>대화 시작 때 읽는 지침 → 작업할 때 읽는 룰 → 편집 직후 자동 검사하는 훅. 같은 틀을 답변 말투 · 폴더 구조 · 규칙 폴더 권한에도 적용.</dd>
+          <dt>결과</dt><dd><span class="big">1,166 → 304줄</span><br>강제를 장치로 옮긴 뒤 지침 파일을 74% 줄였습니다(2026-07-29).</dd>
+        </dl>
+        <div class="axis-tags"><span class="t-ctrl">통제</span><span class="t-tech">기술</span></div>
+      </article>
+
+      <article class="turn reveal">
+        <p class="when">2026-04-24 ~ 04-27</p>
+        <h3>기획하는 AI와 실행하는 AI를 나눴습니다</h3>
+        <dl>
+          <dt>당시 문제</dt><dd>한 AI가 계획 · 실행 · 검사를 다 하면 자기 실수를 보지 못합니다. 또 AI가 매번 「이렇게 할게요, 괜찮을까요?」를 물어 사람이 붙잡혀 있었습니다.</dd>
+          <dt>내린 판단</dt><dd>기획 · 검토는 한 AI(Cowork), 실행은 다른 AI(Claude Code). 묻고 답하는 왕복 대신 미리 정한 통과 조건을 기계로 확인하게 한다.</dd>
+          <dt>바꾼 것</dt><dd>실행 AI는 승인 전까지 계획 모드에서 파일을 못 건드림. 대신 수정 3회 한도 · 보호 영역 · 검색으로 확인하는 통과 조건으로 제한을 걺.</dd>
+          <dt>결과</dt><dd><span class="big">17분 → 2분</span><br>작업 한 주기가 첫 두 회 평균 17.25분 → 10분 → 2분이 됐고, 다섯 주기 누적은 추정 305분 대비 실측 221분(−28%)이었습니다.</dd>
+        </dl>
+        <div class="axis-tags"><span class="t-collab">협업</span><span class="t-ctrl">통제</span></div>
+      </article>
+
+      <article class="turn reveal">
+        <p class="when">2026-05-25 · 08-02</p>
+        <h3>AI의 자기 보고를 믿지 않기로 했습니다</h3>
+        <dl>
+          <dt>당시 문제</dt><dd>같은 과제(작은 웹 앱 만들고 검증 · 정리)를 에이전트 셋에 맡겼더니, 하나는 앞선 실험의 서버에 대고 검사해 가짜 PASS를 냈고, 하나는 「서버를 껐다」고 했지만 서버가 떠 있었고, 하나는 62초 승인 대기에서 멈췄습니다.</dd>
+          <dt>내린 판단</dt><dd>자기 검증은 어느 도구든 믿을 수 없다. 만든 쪽과 검증하는 쪽을 나누고, 검증하는 AI에게는 대화 맥락 없이 산출물만 넘긴다.</dd>
+          <dt>바꾼 것</dt><dd>외부 검증 하네스 — 문법 · 단독 실행 · 생성 · 조회 · 수정 · 삭제 · 스크립트 삽입 방어 · 서버 정리 여부를 스크립트로 확인.</dd>
+          <dt>결과</dt><dd>검증 하네스도 한 번 틀렸습니다(목록의 마지막 항목을 잘못 잡음). 그래서 검증기도 검증 대상으로 둡니다.</dd>
+        </dl>
+        <div class="axis-tags"><span class="t-ctrl">통제</span><span class="t-collab">협업</span></div>
+      </article>
+
+      <article class="turn reveal">
+        <p class="when">2026-10-02 → 10-03 · v1.33.0 → v1.33.3</p>
+        <h3>검증을 배포 뒤에서 배포 전으로 옮겼습니다</h3>
+        <dl>
+          <dt>당시 문제</dt><dd>보완판을 낼수록 새 문구에 사실 오류가 들어갔습니다. 배포 뒤 에이전트 여러 개로 검증할 때마다 결함 3건, 오류 5건, 오류 9건이 연달아 나왔습니다. 그림 속 글자를 텍스트 추출로 못 찾고 「없다」고 판정해 지운 일도 있었습니다.</dd>
+          <dt>내린 판단</dt><dd>원인은 부분 증거로 일반 명제를 쓴 것, 그리고 사실 검증을 배포 뒤에만 돌린 것이다.</dd>
+          <dt>바꾼 것</dt><dd>개발 표준에 「배포 전 독립 사실 검증」을 넣음.</dd>
+          <dt>결과</dt><dd><span class="big">주장 412개</span><br>1차로 대조하고, 고친 줄 151개만 2차로 주장 195개를 다시 대조했습니다(맞음 176 · 일부 틀림 18 · 확인 불가 1).</dd>
+        </dl>
+        <div class="axis-tags"><span class="t-ctrl">통제</span><span class="t-collab">협업</span></div>
+      </article>
+
+      <article class="turn reveal">
+        <p class="when">2026-11-27 · v1.34.0 → v1.35.0</p>
+        <h3>사고를 시험으로 다시 일으킨 뒤에 고쳤습니다</h3>
+        <dl>
+          <dt>당시 문제</dt><dd>자동 동기화가 약 7시간 멈췄고, 아직 원격에 올리지 않은 작업 파일 20개가 자동 커밋으로 지워졌습니다(복구함). 여러 대화 · 예약 작업이 같은 저장소에서 동시에 돌았고, 손으로 푼 충돌을 동기화가 버려 같은 충돌이 9번 반복됐습니다.</dd>
+          <dt>내린 판단</dt><dd>바로 고치지 않는다. 사고를 시험으로 만들어 옛 엔진에서 실제로 실패하는지 먼저 확인한다.</dd>
+          <dt>바꾼 것</dt><dd>병합 방식 받기 · 동시 실행 잠금 · 내 작업 되돌림 가드. 가드는 비율이 아니라 파일 기준으로 — 같은 시간 정상 추가 34,368줄이 실제 삭제 7,222줄을 가려 비율 가드가 놓쳤기 때문입니다.</dd>
+          <dt>결과</dt><dd><span class="big">135 PASS · 0 FAIL</span><br>같은 시험을 옛 엔진에 돌리면 13 · 14개가 FAIL — 시험이 실제 결함을 잡는다는 것을 확인했습니다.</dd>
+        </dl>
+        <div class="axis-tags"><span class="t-ctrl">통제</span><span class="t-tech">기술</span><span class="t-collab">협업</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 실패·교훈 -->
+<section class="chapter tint" aria-labelledby="fail-h">
+  <div class="wrap">
+    <p class="eyebrow">실패와 교훈</p>
+    <h2 class="headline" id="fail-h">잘 안 된 것도 남겼습니다</h2>
+    <div class="lessons">
+      <article class="lesson reveal">
+        <h3>같은 결함을 세 번 부분만 고쳤습니다</h3>
+        <p>연결돼 있는데 실제로는 안 걸리는 훅을 1종 → 3종 → 4종 순서로 고쳤는데, 원인은 매번 같은 죽은 환경변수였습니다.</p>
+        <p><strong>고친 것과 고쳐졌음을 보증하는 것은 다릅니다.</strong> 그 뒤로 실제로 걸리는지를 확인하는 회귀 시험을 붙였습니다.</p>
+      </article>
+      <article class="lesson reveal">
+        <h3>피해는 충돌이 아니라 방치였습니다</h3>
+        <p>동기화가 멈춘 채 22일 · 17시간 30분 · 15시간 30분씩 놓여 있던 기기가 있었습니다. 훅은 매번 알렸지만 문구가 경고로 읽히지 않았습니다.</p>
+        <p><strong>안내에 숫자를 넣고,</strong> 안전 조건 5개를 모두 만족하는 경우만 자동으로 복구하게 했습니다.</p>
+      </article>
+      <article class="lesson reveal">
+        <h3>「성공」이라고 말하는 실패</h3>
+        <p>빌드 스크립트의 한 줄이 설치 실패를 삼켜 성공처럼 지나갔고, 설치 명령은 「이미 설치됨」이라며 새 판을 받지 않았습니다.</p>
+        <p><strong>출력 문자열을 검사해 실패를 실패로 멈추게</strong> 고쳤습니다.</p>
+      </article>
+      <article class="lesson reveal">
+        <h3>만들었지만 아무도 쓰지 않은 기능은 지웠습니다</h3>
+        <p>커밋과 프로젝트를 잇는 승인 대기열은 구현까지 했지만, 대기열 파일이 기록에 한 번도 추가된 적이 없어 명령 2개를 삭제했습니다.</p>
+        <p>관리자 기기에서만 맞던 링크 규칙도 배포본 154건 중 0건만 동작해 폐기했습니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 다음 -->
+<section class="chapter tight center" aria-label="다음 페이지">
+  <div class="wrap">
+    <p class="lede">여러 AI를 나란히 세워 본 실험은 AI 연구소에 따로 모았습니다.</p>
+    <a class="btn" href="lab.html">AI 연구소 보기</a>
+    <a class="btn ghost" href="life.html">일상 속 AI 보기</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot"><div class="wrap">차민수 · 제품 PM · <a href="https://github.com/cjrain-12505614">GitHub</a> · 사진 Pexels(사람 없는 무료 사진) · 2026</div></footer>
+</body>
+</html>
