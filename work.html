@@ -65,6 +65,17 @@
 .ctx-steps p{margin:0 0 16px;color:var(--sub);font-size:16px}
 .ctx-steps .n{margin-top:auto;border-top:1px solid #e5e5ea;padding-top:14px;font-size:14px;color:var(--sub)}
 .ctx-steps .n b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;color:var(--work);font-weight:800;margin-bottom:4px}
+
+.ctx-figs{display:grid;grid-template-columns:1fr;gap:28px;margin-top:56px}
+.ctx-figs figure{margin:0}
+.onto-embed{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#03050d;box-shadow:0 12px 36px rgba(0,0,0,.14)}
+.onto-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.onto-embed.tall{aspect-ratio:auto;height:80vh;background:#0f1117}
+@media (max-width:720px){.onto-embed{aspect-ratio:3/4}}
+.ctx-figs .frame{border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 36px rgba(0,0,0,.10)}
+.ctx-figs .frame img,.ctx-figs .frame video{width:100%;height:auto;display:block}
+.ctx-figs figcaption{margin-top:12px;font-size:15px;color:var(--sub)}
+.ctx-figs figcaption b{color:var(--ink);margin-right:6px}
 </style>
 </head>
 <body class="work">
@@ -182,6 +193,18 @@
         <div class="n"><b>91.8%</b>공용 저장소 커밋 중 자동 공유 엔진이 만든 비율</div>
       </li>
     </ol>
+
+    <div class="ctx-figs">
+      <figure>
+        <div class="onto-embed"><iframe src="assets/ctx/forge-ontology.html" title="업무 맥락 3D 지도 — 모듈 · 메뉴 · 맥락 문서의 연결" loading="lazy" allow="fullscreen"></iframe></div>
+        <figcaption><b>업무 맥락 3D 지도</b>모듈 9 · 메뉴 58 · 맥락 문서 269개가 어떻게 이어지는지 실제로 쓰던 화면입니다. 클릭하면 돌려 보고 노드를 열 수 있습니다 · <a href="assets/ctx/forge-ontology.html" target="_blank" rel="noopener">전체 화면으로 열기</a></figcaption>
+      </figure>
+      <figure>
+        <div class="onto-embed tall"><iframe src="assets/ctx/context-map.html" title="맥락 연결 구조도 — 쓰는 길과 읽는 길" loading="lazy"></iframe></div>
+        <figcaption><b>맥락 연결 구조도</b>하나가 바뀌면 무엇을 함께 고치는지(쓰는 길)와 질문 유형마다 어디부터 읽는지(읽는 길)를 한 장에 그린 실제 문서입니다 · <a href="assets/ctx/context-map.html" target="_blank" rel="noopener">새 창에서 크게 보기</a></figcaption>
+      </figure>
+    </div>
+
   </div>
 </section>
 
