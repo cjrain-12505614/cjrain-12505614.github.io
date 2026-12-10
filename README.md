@@ -7,7 +7,7 @@ GitHub Pages 포트폴리오입니다. 25년차 제품 PM이 AI 여럿과 함께
 | `index.html` | 소개 · 숫자로 보는 변화 · 협업·기술·통제 세 갈래 |
 | `work.html` | 업무 속 AI — 혼자 쓰던 도구(Douzone-Forge)가 사내 AI 업무 환경이 되기까지, 126판의 진화사 |
 | `life.html` | 일상 속 AI — 군에 간 아들과 가족이 편지를 주고받는 「우리 가족 우체통」 |
-| `lab.html` | AI 연구소 — AI 여럿을 나란히 세워 비교·검증해 본 실험 8가지 |
+| `lab.html` | AI 연구소 — AI 여럿을 같은 조건으로 비교·검증한 실험 8가지 |
 
 옛 주소 `forge.html` · `mailbox.html` · `demo.html` 은 새 페이지로 넘어갑니다.
 
