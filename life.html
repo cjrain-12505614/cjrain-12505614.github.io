@@ -147,12 +147,27 @@
         <div class="step">
           <p class="eyebrow">11-26 · 앱 화면</p>
           <h3 class="title">홈 · 봉투 열기 · 보낸 편지 · 회수 · 우표 모음</h3>
-          <p>앱에 홈, 봉투를 여는 연출이 있는 편지 읽기, 보낸 편지, 회수, 우표 모음 화면을 만들었습니다. 이 작업은 아직 내 컴퓨터의 브랜치에만 있고 저장소에 올리지 않았습니다.</p>
+          <p>앱에 홈, 봉투를 여는 연출이 있는 편지 읽기, 보낸 편지, 회수, 우표 모음 화면을 만들었습니다. 이 작업은 12-08에 PR 두 개로 나눠 저장소에 올렸습니다.</p>
+        </div>
+        <div class="step">
+          <p class="eyebrow">12-08 ~ 12-09 · 앱 기능</p>
+          <h3 class="title">편지 쓰기 · 사진 · 예약 · 일정 · 목록 · 질문</h3>
+          <p>자리만 있던 편지 쓰기와 달력을 채우고, 비슷한 서비스에서 본 기능을 가족에 맞게 더했습니다. 기능마다 이슈를 열고 PR로 닫았습니다.</p>
+          <ul>
+            <li>사진은 S3에 올리고, 도착 시간을 정하면 그때 받는 사람 우체통에 나타남</li>
+            <li>사람별 색 달력 · 함께 챙길 목록 · 매주 바뀌는 가족 질문</li>
+            <li>구글 로그인과 초대 코드 — 사람마다 자기 가족을 만들고 초대하는 방식으로 바꿈</li>
+          </ul>
         </div>
         <div class="step now">
-          <p class="eyebrow">남은 일</p>
-          <h3 class="title">편지 쓰기 · 사진 · 예약 · 알림</h3>
-          <p>앱의 편지 쓰기와 달력 화면은 자리만 만들어 두었습니다. 사진 첨부, 예약 발송, 푸시 알림, Play 내부 테스트가 남아 있습니다.</p>
+          <p class="eyebrow">12-10 · 알림과 설치</p>
+          <h3 class="title">앱으로 옮긴 이유였던 푸시 알림</h3>
+          <p>새 편지 · 읽음 · 예약 도착을 휴대폰 알림으로 보냅니다. 실제 예약 일정이 정해진 시각에 실행돼 알림이 도착하는 것까지 확인했습니다. Play 심사를 기다리는 동안 가족은 초대 페이지에서 앱을 받아 설치합니다.</p>
+          <ul>
+            <li>편지가 저장되면 DynamoDB Streams → 알림 Lambda → SNS 모바일 푸시(FCM)</li>
+            <li>보내지 못한 알림은 실패 대기열(SQS)에 모으고 경보</li>
+            <li>남은 일: 가족 휴대폰 3대 실기 확인 · Play 내부 테스트</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -164,7 +179,7 @@
   <div class="wrap">
     <p class="eyebrow">AI와 함께 만든 방식</p>
     <h2 id="ai-h" class="headline reveal">결정은 사람이, 구현과 테스트는 AI가</h2>
-    <p class="lede reveal">merge를 뺀 커밋 16개 모두에 Claude가 공동 작성자로 들어 있고, PR 6개는 Claude Code로 작성했습니다. 방향을 바꾸는 결정은 직접 했습니다.</p>
+    <p class="lede reveal">merge를 뺀 커밋 31개 모두에 Claude가 공동 작성자로 들어 있고, PR 19개는 Claude Code로 작성했습니다(12-10 기준). 방향을 바꾸는 결정은 직접 했습니다.</p>
     <div class="roles">
       <div class="turn reveal">
         <p class="when">사람이 정한 것</p>
@@ -181,7 +196,7 @@
         <h3>코드 · 테스트 · PR</h3>
         <ul>
           <li>API · 화면 · 인프라 템플릿 · 앱 코드 작성</li>
-          <li>단위 테스트 작성과 실행(23개)</li>
+          <li>단위 테스트 작성과 실행(12-10 기준 54개 통과)</li>
           <li>PR 본문과 이슈 템플릿 작성</li>
           <li>앱 폴더에 에이전트용 지침 파일(<code>AGENTS.md</code>)을 두고 그 지침대로 작업</li>
         </ul>
@@ -196,7 +211,7 @@
       <li>CI: <code>pytest</code> · <code>cfn-lint</code> · <code>tsc</code> · <code>expo-doctor</code></li><li class="arrow" aria-hidden="true">→</li>
       <li>merge</li>
     </ol>
-    <p class="muted small" style="margin-top:20px">12-07 기준 PR 6개 모두 merge · 이슈 6개 중 3개 닫힘, 3개 열림(앱 전환 일정 이슈 포함)</p>
+    <p class="muted small" style="margin-top:20px">12-10 기준 PR 19개 모두 merge · 이슈 13개 중 12개 닫힘</p>
   </div>
 </section>
 
@@ -211,10 +226,11 @@
         <thead><tr><th scope="col">영역</th><th scope="col">구성</th></tr></thead>
         <tbody>
           <tr><td>화면</td><td>S3 비공개 버킷 + CloudFront(HTTPS만) · HTML/CSS/JS · 화면 6개</td></tr>
-          <tr><td>로그인</td><td>Cognito · 관리자가 만든 계정만 로그인</td></tr>
-          <tr><td>API</td><td>API Gateway(HTTP API, 토큰 검사) → Lambda(Python) 1개가 API 11개 처리</td></tr>
+          <tr><td>로그인</td><td>Cognito · 구글 로그인 · 초대 코드로만 가족에 합류(스스로 가족을 만들 수는 있지만 남의 가족엔 초대 없이 못 들어감)</td></tr>
+          <tr><td>API</td><td>API Gateway(HTTP API, 토큰 검사) → Lambda(Python)가 API 경로 36개 처리 · 사진은 S3 비공개 버킷</td></tr>
           <tr><td>데이터</td><td>DynamoDB 테이블 1개 · 시점 복구 켜짐 · 스택을 지워도 데이터는 남김</td></tr>
-          <tr><td>감시</td><td>CloudWatch 경보 2개 · 비용 한도 알림</td></tr>
+          <tr><td>알림</td><td>DynamoDB Streams → 알림 Lambda → SNS 모바일 푸시(FCM) · 실패하면 SQS 대기열 · 예약 도착은 EventBridge Scheduler</td></tr>
+          <tr><td>감시</td><td>CloudWatch 경보 3개 · 알림 대시보드 · 비용 한도 알림</td></tr>
           <tr><td>인프라</td><td>AWS SAM 템플릿 하나</td></tr>
           <tr><td>CI</td><td>GitHub Actions</td></tr>
           <tr><td>앱</td><td>Expo(React Native) · 안드로이드</td></tr>
@@ -253,27 +269,28 @@
 <!-- 8. 지금 상태 -->
 <section class="chapter" aria-labelledby="now-h">
   <div class="wrap">
-    <p class="eyebrow">지금 상태(12-07 기준)</p>
-    <h2 id="now-h" class="headline reveal">웹은 배포했고, 앱은 만드는 중</h2>
-    <p class="lede reveal">11-26 이후로는 커밋이 없습니다. 가족에게 배포한 것은 11-23의 웹 버전이고, 앱은 아직 배포하지 않았습니다.</p>
+    <p class="eyebrow">지금 상태(12-10 기준)</p>
+    <h2 id="now-h" class="headline reveal">웹에 이어 앱도 가족 손에</h2>
+    <p class="lede reveal">11-23에 웹 버전을 가족에게 배포했고, 12-08 ~ 12-10 사흘 동안 앱의 남은 기능을 이슈 하나 · PR 하나씩 채웠습니다. 저장소에는 PR 19개가 병합됐고, PR마다 테스트와 앱 검사가 자동으로 돕니다.</p>
     <div class="status-grid">
       <div class="card">
         <p class="tag">된 것</p>
-        <h3>웹 서비스와 앱 화면 일부</h3>
+        <h3>편지부터 알림까지 앱에서</h3>
         <ul>
-          <li>웹: 편지 쓰기 · 읽기 · 보낸 편지 · 가족 일정 · 임시저장</li>
-          <li>서버: 우표 · 읽기 전 회수, 테스트 23개 통과</li>
-          <li>앱: 로그인 · 홈 · 편지 읽기 · 보낸 편지 · 회수 · 우표 모음(저장소에 올리기 전)</li>
+          <li>편지: 편지지 · 봉투 · 글씨체 · 우표를 골라 쓰기, 사진 첨부, 도착 시간 예약, 임시저장, 읽기 전 회수</li>
+          <li>가족: 사람별 색 달력 · 함께 챙길 목록 · 이번 주 질문(답하기 전에는 가족 답을 가림)</li>
+          <li>가입: 구글 로그인, 초대 코드 · 링크로 가족 합류, 가족 관리, 계정 삭제</li>
+          <li>알림: 새 편지 · 읽음 · 예약 도착 푸시 — SNS 모바일 푸시와 DynamoDB Streams, EventBridge Scheduler</li>
+          <li>설치: 초대 페이지에서 앱(APK) 받기, 앱 아이콘 · 시작 화면</li>
         </ul>
       </div>
       <div class="card">
         <p class="tag">아직 안 된 것</p>
-        <h3>앱에서 편지를 보내는 기능</h3>
+        <h3>가족 휴대폰에서의 확인</h3>
         <ul>
-          <li>앱의 편지 쓰기 · 달력 화면(자리만 있음)</li>
-          <li>사진 첨부 · 예약 발송</li>
-          <li>푸시 알림 — 앱으로 옮긴 이유인데 아직 구현하지 않음</li>
-          <li>Play 내부 테스트 배포</li>
+          <li>지금까지의 확인은 에뮬레이터 기준 — 가족 휴대폰 3대에서 꺼진 폰 알림 · 예약 도착 · 사진을 확인하는 일이 남음</li>
+          <li>Play 내부 테스트 — 개발자 신원 확인 심사를 기다리는 중</li>
+          <li>구글 계정이 하나뿐인 폰에서는 계정 선택 화면 없이 바로 로그인되는 점 — 제출 뒤 개선 후보</li>
         </ul>
       </div>
     </div>
